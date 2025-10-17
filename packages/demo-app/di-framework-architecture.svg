@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" style="font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- 背景 -->
+  <rect width="1400" height="1000" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  
+  <!-- 标题 -->
+  <text x="700" y="40" text-anchor="middle" font-size="32" font-weight="bold" fill="#1e293b">
+    DI框架核心架构原理
+  </text>
+  
+  <!-- 应用层 -->
+  <g transform="translate(50, 80)">
+    <rect x="0" y="0" width="1300" height="120" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" rx="10"/>
+    <text x="650" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e40af">应用层 (Application Layer)</text>
+    
+    <!-- 业务服务 -->
+    <rect x="50" y="40" width="200" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="150" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">UserController</text>
+    <text x="150" y="85" text-anchor="middle" font-size="11" fill="#1e40af">@Injectable</text>
+    
+    <rect x="300" y="40" width="200" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="400" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">OrderService</text>
+    <text x="400" y="85" text-anchor="middle" font-size="11" fill="#1e40af">@Injectable</text>
+    
+    <rect x="550" y="40" width="200" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="650" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">PaymentService</text>
+    <text x="650" y="85" text-anchor="middle" font-size="11" fill="#1e40af">@Injectable</text>
+  </g>
+  
+  <!-- DI容器核心层 -->
+  <g transform="translate(50, 220)">
+    <rect x="0" y="0" width="1300" height="300" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" rx="10"/>
+    <text x="650" y="30" text-anchor="middle" font-size="24" font-weight="bold" fill="#92400e">DI容器核心层 (Container Core)</text>
+    
+    <!-- 元数据收集器 -->
+    <rect x="50" y="50" width="250" height="100" fill="#fed7aa" stroke="#ea580c" stroke-width="2" rx="8"/>
+    <text x="175" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">元数据收集器</text>
+    <text x="175" y="100" text-anchor="middle" font-size="12" fill="#9a3412">Metadata Collector</text>
+    <text x="60" y="120" font-size="10" fill="#7c2d12">• 扫描@Injectable</text>
+    <text x="60" y="135" font-size="10" fill="#7c2d12">• 收集依赖信息</text>
+    
+    <!-- 提供者注册表 -->
+    <rect x="350" y="50" width="250" height="100" fill="#fed7aa" stroke="#ea580c" stroke-width="2" rx="8"/>
+    <text x="475" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">提供者注册表</text>
+    <text x="475" y="100" text-anchor="middle" font-size="12" fill="#9a3412">Provider Registry</text>
+    <text x="360" y="120" font-size="10" fill="#7c2d12">• Token -> Provider</text>
+    <text x="360" y="135" font-size="10" fill="#7c2d12">• 生命周期管理</text>
+    
+    <!-- 依赖解析器 -->
+    <rect x="650" y="50" width="250" height="100" fill="#fed7aa" stroke="#ea580c" stroke-width="2" rx="8"/>
+    <text x="775" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">依赖解析器</text>
+    <text x="775" y="100" text-anchor="middle" font-size="12" fill="#9a3412">Dependency Resolver</text>
+    <text x="660" y="120" font-size="10" fill="#7c2d12">• 依赖图构建</text>
+    <text x="660" y="135" font-size="10" fill="#7c2d12">• 循环依赖检测</text>
+    
+    <!-- 实例工厂 -->
+    <rect x="950" y="50" width="250" height="100" fill="#fed7aa" stroke="#ea580c" stroke-width="2" rx="8"/>
+    <text x="1075" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">实例工厂</text>
+    <text x="1075" y="100" text-anchor="middle" font-size="12" fill="#9a3412">Instance Factory</text>
+    <text x="960" y="120" font-size="10" fill="#7c2d12">• 创建实例</text>
+    <text x="960" y="135" font-size="10" fill="#7c2d12">• 缓存管理</text>
+    
+    <!-- 注入器 -->
+    <rect x="400" y="180" width="500" height="80" fill="#fbbf24" stroke="#d97706" stroke-width="2" rx="8"/>
+    <text x="650" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e">注入器 (Injector)</text>
+    <text x="420" y="235" font-size="12" fill="#92400e">• 构造函数注入</text>
+    <text x="570" y="235" font-size="12" fill="#92400e">• 属性注入</text>
+    <text x="720" y="235" font-size="12" fill="#92400e">• 方法注入</text>
+    <text x="820" y="235" font-size="12" fill="#92400e">• Setter注入</text>
+  </g>
+  
+  <!-- 配置层 -->
+  <g transform="translate(50, 540)">
+    <rect x="0" y="0" width="1300" height="120" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="10"/>
+    <text x="650" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#15803d">配置层 (Configuration Layer)</text>
+    
+    <!-- 装饰器配置 -->
+    <rect x="100" y="45" width="200" height="60" fill="#bbf7d0" stroke="#059669" stroke-width="1" rx="5"/>
+    <text x="200" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">装饰器配置</text>
+    <text x="200" y="90" text-anchor="middle" font-size="11" fill="#047857">@Injectable, @Inject</text>
+    
+    <!-- XML/JSON配置 -->
+    <rect x="350" y="45" width="200" height="60" fill="#bbf7d0" stroke="#059669" stroke-width="1" rx="5"/>
+    <text x="450" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">配置文件</text>
+    <text x="450" y="90" text-anchor="middle" font-size="11" fill="#047857">XML/JSON/YAML</text>
+    
+    <!-- 编程配置 -->
+    <rect x="600" y="45" width="200" height="60" fill="#bbf7d0" stroke="#059669" stroke-width="1" rx="5"/>
+    <text x="700" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">编程配置</text>
+    <text x="700" y="90" text-anchor="middle" font-size="11" fill="#047857">Module.bind()</text>
+    
+    <!-- 自动扫描 -->
+    <rect x="850" y="45" width="200" height="60" fill="#bbf7d0" stroke="#059669" stroke-width="1" rx="5"/>
+    <text x="950" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">自动扫描</text>
+    <text x="950" y="90" text-anchor="middle" font-size="11" fill="#047857">Component Scan</text>
+  </g>
+  
+  <!-- 工作流程 -->
+  <g transform="translate(50, 680)">
+    <text x="650" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#7c3aed">DI框架工作流程</text>
+    
+    <!-- 步骤框 -->
+    <rect x="50" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="125" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">1. 启动扫描</text>
+    <text x="60" y="95" font-size="10" fill="#5b21b6">扫描@Injectable</text>
+    <text x="60" y="110" font-size="10" fill="#5b21b6">收集元数据</text>
+    
+    <rect x="250" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="325" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">2. 注册提供者</text>
+    <text x="260" y="95" font-size="10" fill="#5b21b6">创建Provider</text>
+    <text x="260" y="110" font-size="10" fill="#5b21b6">存储到Registry</text>
+    
+    <rect x="450" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="525" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">3. 解析依赖</text>
+    <text x="460" y="95" font-size="10" fill="#5b21b6">构建依赖图</text>
+    <text x="460" y="110" font-size="10" fill="#5b21b6">检测循环依赖</text>
+    
+    <rect x="650" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="725" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">4. 创建实例</text>
+    <text x="660" y="95" font-size="10" fill="#5b21b6">调用工厂方法</text>
+    <text x="660" y="110" font-size="10" fill="#5b21b6">管理生命周期</text>
+    
+    <rect x="850" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="925" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">5. 注入依赖</text>
+    <text x="860" y="95" font-size="10" fill="#5b21b6">构造函数注入</text>
+    <text x="860" y="110" font-size="10" fill="#5b21b6">属性/方法注入</text>
+    
+    <rect x="1050" y="50" width="150" height="80" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" rx="8"/>
+    <text x="1125" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">6. 返回实例</text>
+    <text x="1060" y="95" font-size="10" fill="#5b21b6">完整的对象</text>
+    <text x="1060" y="110" font-size="10" fill="#5b21b6">所有依赖已注入</text>
+    
+    <!-- 流程箭头 -->
+    <path d="M 200 90 L 240 90" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 400 90 L 440 90" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 600 90 L 640 90" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 800 90 L 840 90" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 1000 90 L 1040 90" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  
+  <!-- 生命周期管理 -->
+  <g transform="translate(50, 820)">
+    <rect x="0" y="0" width="1300" height="120" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="10"/>
+    <text x="650" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">生命周期管理</text>
+    
+    <rect x="100" y="45" width="180" height="60" fill="#fecaca" stroke="#dc2626" stroke-width="1" rx="5"/>
+    <text x="190" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">Singleton</text>
+    <text x="190" y="90" text-anchor="middle" font-size="11" fill="#b91c1c">全局唯一实例</text>
+    
+    <rect x="320" y="45" width="180" height="60" fill="#fecaca" stroke="#dc2626" stroke-width="1" rx="5"/>
+    <text x="410" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">Transient</text>
+    <text x="410" y="90" text-anchor="middle" font-size="11" fill="#b91c1c">每次创建新实例</text>
+    
+    <rect x="540" y="45" width="180" height="60" fill="#fecaca" stroke="#dc2626" stroke-width="1" rx="5"/>
+    <text x="630" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">Scoped</text>
+    <text x="630" y="90" text-anchor="middle" font-size="11" fill="#b91c1c">作用域内单例</text>
+    
+    <rect x="760" y="45" width="180" height="60" fill="#fecaca" stroke="#dc2626" stroke-width="1" rx="5"/>
+    <text x="850" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">Request</text>
+    <text x="850" y="90" text-anchor="middle" font-size="11" fill="#b91c1c">请求级别单例</text>
+    
+    <rect x="980" y="45" width="180" height="60" fill="#fecaca" stroke="#dc2626" stroke-width="1" rx="5"/>
+    <text x="1070" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">Custom</text>
+    <text x="1070" y="90" text-anchor="middle" font-size="11" fill="#b91c1c">自定义生命周期</text>
+  </g>
+  
+  <!-- 连接线 -->
+  <!-- 应用层到容器 -->
+  <path d="M 400 200 L 400 220" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5,5"/>
+  <!-- 容器内部连接 -->
+  <path d="M 175 370 L 175 400 L 650 400 L 650 370" stroke="#d97706" stroke-width="2" fill="none"/>
+  <path d="M 300 370 L 475 370" stroke="#ea580c" stroke-width="1" marker-end="url(#arrow)"/>
+  <path d="M 600 370 L 775 370" stroke="#ea580c" stroke-width="1" marker-end="url(#arrow)"/>
+  <path d="M 900 370 L 1075 370" stroke="#ea580c" stroke-width="1" marker-end="url(#arrow)"/>
+  <!-- 配置层到容器 -->
+  <path d="M 450 540 L 450 520" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5,5"/>
+  
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+</svg>
